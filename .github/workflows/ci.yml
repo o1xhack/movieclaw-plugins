@@ -55,8 +55,8 @@ jobs:
           set -euo pipefail
           python3 -m pip install jsonschema pyyaml
           python3 scripts/generate_index.py --lint
-          python3 -m unittest discover -s scripts/tests -t scripts -v
-          python3 scripts/generate_index.py --check index.json
+          env -u GITHUB_REPOSITORY python3 -m unittest discover -s scripts/tests -t scripts -v
+          python3 scripts/generate_index.py --repo movieclaw/movieclaw-plugins --check index.json
 
   changes:
     name: changes
